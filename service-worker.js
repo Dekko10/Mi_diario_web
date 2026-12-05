@@ -1,4 +1,4 @@
-const CACHE_NAME = "mi-diario-web-v9";
+const CACHE_NAME = "mi-diario-web-v10";
 const APP_FILES = [
   "./",
   "./index.html",
