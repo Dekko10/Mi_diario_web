@@ -512,7 +512,6 @@ function pageMatches(page, selectedTag, query) {
 // VISTA CENTRAL DE RESULTADOS
 // =========================
 
-
 function renderFilterResults(matches, selectedTag, query) {
   writingArea.classList.add("filter-results-mode");
 
@@ -586,39 +585,35 @@ function renderFilterResults(matches, selectedTag, query) {
       mark.replaceWith(...mark.childNodes);
     });
 
-    // Si se seleccionó una etiqueta, mostrar solamente su bloque.
+    // Mostrar únicamente el bloque correspondiente a la etiqueta seleccionada.
     if (selectedTag) {
       const filteredContent = document.createElement("div");
       let showingSelectedCategory = false;
 
-      Array.from(contentHolder.children).forEach(element => {
-        if (element.classList.contains("tag-line")) {
-          const tag = element.textContent
+      Array.from(contentHolder.childNodes).forEach(node => {
+
+        // Detectar el inicio de una etiqueta.
+        if (
+          node.nodeType === Node.ELEMENT_NODE &&
+          node.classList.contains("tag-line")
+        ) {
+          const tag = node.textContent
             .replace(/[\[\]\s]/g, "")
             .toUpperCase();
 
           showingSelectedCategory = tag === selectedTag;
 
+          // Mostrar el encabezado de la etiqueta seleccionada.
           if (showingSelectedCategory) {
-            filteredContent.appendChild(element.cloneNode(true));
+            filteredContent.appendChild(node.cloneNode(true));
           }
 
           return;
         }
 
-        if (
-          element.classList.contains("category-line") ||
-          element.classList.contains("editor-line")
-        ) {
-          if (showingSelectedCategory) {
-            filteredContent.appendChild(element.cloneNode(true));
-          }
-
-          return;
-        }
-
+        // Mostrar todos los elementos pertenecientes a la etiqueta activa.
         if (showingSelectedCategory) {
-          filteredContent.appendChild(element.cloneNode(true));
+          filteredContent.appendChild(node.cloneNode(true));
         }
       });
 
@@ -663,7 +658,6 @@ function renderFilterResults(matches, selectedTag, query) {
 
   resultsView.appendChild(resultsList);
 }
-
 
 // =========================
 // LISTA DE PÁGINAS Y FILTRADO
@@ -841,7 +835,7 @@ function highlightMatch(query) {
     if (index === -1) continue;
 
     const before = node.splitText(index);
-    const after = before.splitText(query.length);
+    before.splitText(query.length);
 
     const mark = document.createElement("span");
     mark.className = "search-highlight";
