@@ -512,6 +512,7 @@ function pageMatches(page, selectedTag, query) {
 // VISTA CENTRAL DE RESULTADOS
 // =========================
 
+
 function renderFilterResults(matches, selectedTag, query) {
   writingArea.classList.add("filter-results-mode");
 
@@ -521,7 +522,6 @@ function renderFilterResults(matches, selectedTag, query) {
     resultsView = document.createElement("section");
     resultsView.id = "filterResultsView";
     resultsView.className = "filter-results-view";
-
     writingArea.appendChild(resultsView);
   }
 
@@ -534,17 +534,14 @@ function renderFilterResults(matches, selectedTag, query) {
   headingText.className = "filter-results-heading-text";
 
   const title = document.createElement("h2");
-
-  if (selectedTag && query) {
-    title.textContent = `Resultados: ${selectedTag}`;
-  } else if (query) {
-    title.textContent = "Resultados de búsqueda";
-  } else {
-    title.textContent = `Páginas con etiqueta ${selectedTag}`;
-  }
+  title.textContent = selectedTag
+    ? `Resultados: ${selectedTag}`
+    : "Resultados de búsqueda";
 
   const description = document.createElement("p");
-  description.textContent = `${matches.length} ${matches.length === 1 ? "resultado encontrado" : "resultados encontrados"}`;
+  description.textContent = `${matches.length} ${
+    matches.length === 1 ? "resultado encontrado" : "resultados encontrados"
+  }`;
 
   headingText.append(title, description);
   heading.appendChild(headingText);
@@ -553,8 +550,7 @@ function renderFilterResults(matches, selectedTag, query) {
   if (!matches.length) {
     const empty = document.createElement("div");
     empty.className = "filter-results-empty";
-    empty.textContent = "No se encontraron resultados. Prueba con otra palabra o etiqueta.";
-
+    empty.textContent = "No se encontraron resultados.";
     resultsView.appendChild(empty);
     return;
   }
@@ -585,10 +581,51 @@ function renderFilterResults(matches, selectedTag, query) {
     const contentHolder = document.createElement("div");
     contentHolder.innerHTML = page.content || "";
 
+    // Eliminar resaltados anteriores.
     contentHolder.querySelectorAll(".search-highlight").forEach(mark => {
       mark.replaceWith(...mark.childNodes);
     });
 
+    // Si se seleccionó una etiqueta, mostrar solamente su bloque.
+    if (selectedTag) {
+      const filteredContent = document.createElement("div");
+      let showingSelectedCategory = false;
+
+      Array.from(contentHolder.children).forEach(element => {
+        if (element.classList.contains("tag-line")) {
+          const tag = element.textContent
+            .replace(/[\[\]\s]/g, "")
+            .toUpperCase();
+
+          showingSelectedCategory = tag === selectedTag;
+
+          if (showingSelectedCategory) {
+            filteredContent.appendChild(element.cloneNode(true));
+          }
+
+          return;
+        }
+
+        if (
+          element.classList.contains("category-line") ||
+          element.classList.contains("editor-line")
+        ) {
+          if (showingSelectedCategory) {
+            filteredContent.appendChild(element.cloneNode(true));
+          }
+
+          return;
+        }
+
+        if (showingSelectedCategory) {
+          filteredContent.appendChild(element.cloneNode(true));
+        }
+      });
+
+      contentHolder.innerHTML = filteredContent.innerHTML;
+    }
+
+    // El contenido de resultados no será editable.
     contentHolder.querySelectorAll("[contenteditable]").forEach(element => {
       element.removeAttribute("contenteditable");
     });
@@ -596,7 +633,7 @@ function renderFilterResults(matches, selectedTag, query) {
     if (contentHolder.textContent.trim()) {
       body.appendChild(contentHolder);
     } else {
-      body.textContent = "Esta página no tiene contenido.";
+      body.textContent = "No hay contenido para esta etiqueta.";
       body.classList.add("filter-result-empty-content");
     }
 
@@ -616,7 +653,7 @@ function renderFilterResults(matches, selectedTag, query) {
 
       if (targetIndex !== -1) {
         writingArea.classList.remove("filter-results-mode");
-        showPage(targetIndex, query);
+        showPage(targetIndex);
       }
     });
 
@@ -626,6 +663,7 @@ function renderFilterResults(matches, selectedTag, query) {
 
   resultsView.appendChild(resultsList);
 }
+
 
 // =========================
 // LISTA DE PÁGINAS Y FILTRADO
