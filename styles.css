@@ -1112,3 +1112,191 @@ select:focus-visible {
     width: 100% !important;
   }
 }
+
+/* =========================================
+   CORRECCIÓN DE DISTRIBUCIÓN RESPONSIVE
+   ========================================= */
+
+@media screen and (max-width: 850px) {
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  .app-shell {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    grid-template-areas:
+      "sidebar"
+      "main"
+      "habits" !important;
+    align-items: start !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    gap: 0 !important;
+  }
+
+  .sidebar {
+    grid-area: sidebar !important;
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 18px 20px !important;
+    transform: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  .brand,
+  .new-page,
+  .search-panel,
+  .pages-heading,
+  .page-list {
+    position: relative !important;
+    flex-shrink: 0 !important;
+    margin-bottom: 0;
+  }
+
+  .search-panel {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 18px !important;
+  }
+
+  .search-heading {
+    grid-column: 1 / -1 !important;
+  }
+
+  .tag-filter,
+  .search-input-wrap {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .pages-heading {
+    margin: 24px 4px 10px !important;
+  }
+
+  .page-list {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+    max-height: none !important;
+    padding: 4px 0 10px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  .page-item {
+    position: relative !important;
+    flex: 0 0 140px !important;
+    width: 140px !important;
+    min-width: 140px !important;
+  }
+
+  .search-result {
+    flex: 0 0 200px !important;
+    width: 200px !important;
+  }
+
+  .sidebar-bottom {
+    display: none !important;
+  }
+
+  .main-area {
+    grid-area: main !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  .topbar {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 58px !important;
+    margin: 0 !important;
+    padding: 12px 16px !important;
+    background: var(--bg) !important;
+    transform: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+
+  .writing-area {
+    position: relative !important;
+    width: calc(100% - 24px) !important;
+    height: auto !important;
+    min-height: 540px !important;
+    margin: 16px auto 24px !important;
+    padding: 30px 23px 22px !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .page-content {
+    min-height: 300px !important;
+  }
+
+  .habits-panel {
+    grid-area: habits !important;
+    position: relative !important;
+    inset: auto !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 24px 16px !important;
+    transform: none !important;
+    overflow: visible !important;
+    z-index: auto !important;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .search-panel {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .search-heading {
+    grid-column: 1 !important;
+  }
+
+  .writing-area {
+    padding-left: 17px !important;
+    padding-right: 17px !important;
+  }
+}
+
