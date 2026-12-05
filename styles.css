@@ -1048,3 +1048,67 @@ select:focus-visible {
     transform: none;
   }
 }
+
+/* Corrección definitiva de separación en móviles */
+@media (max-width: 850px) {
+  .app-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .sidebar {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .page-list {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 42px !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    align-items: stretch !important;
+  }
+
+  .page-item {
+    flex: 0 0 auto !important;
+    min-height: 38px;
+  }
+
+  .main-area {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+  }
+
+  .topbar {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    background: var(--bg) !important;
+    z-index: 1;
+  }
+
+  .writing-area {
+    position: relative;
+  }
+
+  .habits-panel {
+    position: relative !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+  }
+}
