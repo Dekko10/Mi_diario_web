@@ -1299,4 +1299,144 @@ select:focus-visible {
     padding-right: 17px !important;
   }
 }
+/* =================================
+   VISTA CENTRAL DE RESULTADOS
+================================= */
 
+.writing-area.filter-results-mode {
+  overflow-y: auto;
+}
+
+.writing-area.filter-results-mode > :not(#filterResultsView) {
+  display: none !important;
+}
+
+.filter-results-view {
+  width: 100%;
+  min-height: 100%;
+  padding: 24px 30px;
+  overflow-y: auto;
+}
+
+.filter-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-results-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.filter-results-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.filter-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.filter-result {
+  padding: 20px 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.filter-result-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.filter-result-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.filter-result-page-number {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 5px 8px;
+  background: var(--bg);
+  border-radius: 5px;
+}
+
+.filter-result-content {
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.filter-result-content .tag-line {
+  display: inline-block;
+  margin: 8px 0;
+}
+
+.filter-result-empty-content {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.filter-result-open {
+  margin-top: 16px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filter-result-open:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.filter-results-empty {
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+  .filter-results-view {
+    padding: 18px 12px;
+  }
+
+  .filter-results-heading h2 {
+    font-size: 21px;
+  }
+
+  .filter-result {
+    padding: 16px;
+  }
+
+  .filter-result-title {
+    font-size: 17px;
+  }
+}
